@@ -1,0 +1,245 @@
+
+
+body {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(img_netflix/imagem\ de\ fundo.webp2.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    margin: 0;
+    background-blend-mode: darken;
+    opacity: 5.5;
+}
+
+.netflix_header{ 
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 25px 50px;
+box-sizing: border-box;
+z-index: 10;
+}
+
+.logo-link {
+display: flex;
+align-items: center;
+}
+
+.netflix-logo-img {
+    width: 150px;
+    height: auto;
+    display: block;
+    padding-left: 100px;
+}
+
+/* Container do menu da direita */
+.Netflix_menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Caixa que envelopa o select e adiciona o ícone de globo/tradução */
+.select-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* Ícone de Tradução (Usando um SVG inline em base64 para facilitar) */
+.select-wrapper::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    pointer-events: none; /* Garante que o clique passe direto para o select */
+    background-image: url( "img_netflix/icone\ tradutor.webp");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* Estilização do Select do Idioma */
+.Idioma {
+    background-color: rgba(0, 0, 0, 0.75);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+    padding: 6px 32px 6px 32px; /* Espaço na esquerda para o ícone e direita para a seta */
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 16px;
+}
+
+/* Efeito de borda ao focar ou passar o mouse no seletor */
+.Idioma:focus, .Idioma:hover {
+    border-color: #ffffff;
+    outline: none;
+}
+
+/* Estilização do Botão Entrar */
+.btn-entrar {
+    background-color: #e50914; /* Vermelho oficial da Netflix */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 7px 17px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.1s ease;
+}
+
+.btn-entrar:hover {
+    background-color: #c40812; /* Vermelho levemente mais escuro no hover */
+}
+
+
+/* Container Central Principal */
+.alinhandotextocentral {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+    margin-top: 180px;
+    z-index: 2;
+}
+
+/* Título Principal */
+.texto1 {
+    font-size: 3.5rem; /* Tamanho grande oficial */
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    line-height: 1.2;
+    color: white;
+}
+
+/* Subtítulo de Preço */
+.texto2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 24px;
+    color: white;
+}
+
+/* Chamada do E-mail */
+.texto3 {
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 16px;
+    color: white;
+}
+
+/* Estrutura do Formulário (E-mail + Botão na mesma linha) */
+.email-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 600px; /* Garante que não passe do tamanho ideal do site */
+    gap: 8px; /* Espaço exato da imagem entre o input e o botão */
+}
+
+/* Container do Input com Efeito de Texto Flutuante */
+.input-wrapper {
+    position: relative;
+    flex: 1; /* Faz o input ocupar o máximo de espaço horizontal disponível */
+    display: flex;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 24px 16px 8px 16px; /* Padding ajustado para o efeito do texto subir */
+    font-size: 1rem;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.4); /* Fundo escuro semi-transparente */
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+/* Borda quando o campo é clicado */
+.input-wrapper input:focus {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* Estilo do Label flutuante */
+.input-wrapper label {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    pointer-events: none;
+}
+
+/* Mágica do CSS: Move o label para cima quando o input é focado ou tem texto */
+.input-wrapper input:focus ~ label,
+.input-wrapper input:not(:placeholder-shown) ~ label {
+    top: 14px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Botão Vamos Lá */
+.vamosla {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e50914; /* Vermelho oficial */
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    height: 56px; /* Mesma altura do input */
+    transition: background-color 0.1s ease;
+}
+
+.vamosla:hover {
+    background-color: #c40812;
+}
+
+/* Ícone de Seta dentro do botão */
+.seta-icon {
+    width: 24px;
+    height: 24px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* Ajuste de responsividade para telas pequenas (Celulares) */
+@media (max-width: 740px) {
+    .texto1 { font-size: 2.5rem; }
+    .texto2 { font-size: 1.25rem; }
+    .texto3 { font-size: 1.1rem; }
+    .email-form {
+        flex-direction: column; /* No celular eles ficam um embaixo do outro */
+        gap: 16px;
+    }
+    .input-wrapper, .vamosla {
+        width: 100%;
+    }
+}

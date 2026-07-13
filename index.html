@@ -1,0 +1,45 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Netflix Brasil - assistir a séries onlines, assistir a filmes online</title>
+    <link rel="icon" type="image/x-icon" href="https://assets.nflxext.com/us/ffe/siteui/common/icons/nficon2023.ico">
+</head>
+<body>
+    <header class="netflix_header">
+        <a href="#" class="logo-link">
+    <img src="img_netflix/netflix.svg" alt="Netflix" class="netflix-logo-img">
+  </a>
+       <div class="Netflix_menu">
+
+    <div class="select-wrapper">
+        <select class="Idioma" name="Idioma" id="Idioma">
+            <option value="Portugues">Português</option>
+            <option value="English">English</option>
+        </select>
+    </div>
+    <button type="submit" class="btn-entrar">Entrar</button>
+</div>
+    </header>
+
+    <div class="alinhandotextocentral">
+    <h1 class="texto1">Filmes, séries e muito <br> mais, sem limites</h1>
+    <h2 class="texto2">A partir de R$ 20,90. Cancele quando quiser.</h2>
+    <p class="texto3">Quer assistir? Informe seu email para criar ou reiniciar sua assinatura.</p>
+    
+    <!-- Nova estrutura para alinhar o input e o botão perfeitamente -->
+    <form class="email-form" onsubmit="event.preventDefault();">
+        <div class="input-wrapper">
+            <input type="email" id="email" required placeholder=" ">
+            <label for="email">Email</label>
+        </div>
+        <button type="submit" class="vamosla">
+            Vamos lá 
+            <svg viewBox="0 0 24 24" fill="currentColor" class="seta-icon"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+        </button>
+    </form>
+</div>
+
+</body>
+</html>
